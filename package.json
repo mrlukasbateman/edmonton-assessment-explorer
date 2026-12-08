@@ -1,0 +1,8 @@
+{
+  "name": "edmonton-assessment-explorer",
+  "version": "1.0.0",
+  "description": "Explore City of Edmonton property assessments: address lookup with value history, neighbourhood trends and maps.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

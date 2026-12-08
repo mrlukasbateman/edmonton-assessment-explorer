@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edmonton property assessment explorer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#e3e6ec; --bg:#f7f8fa; --accent:#2457d6 }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg) }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 56px }
+  h1 { margin:0 0 4px; font-size:28px } .sub { color:var(--muted); margin:0 0 20px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px } @media (max-width:860px){ .grid2 { grid-template-columns:1fr } }
+  form { display:flex; gap:8px } input, select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px }
+  input { flex:1 } button { font:inherit; border-radius:8px; padding:8px 14px; border:1px solid var(--line); background:#fff; cursor:pointer }
+  form button { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600 }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px } .chips button { font-size:14px; padding:4px 10px; color:var(--muted) }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap } .row select { flex:1 }
+  #map { height:460px; border-radius:12px; border:1px solid var(--line) }
+  #legend { display:flex; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-top:8px } #legend i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:4px; vertical-align:-1px }
+  h2 { margin:0 0 6px; font-size:22px } h3 { font-size:16px; margin:18px 0 6px }
+  .pill { font-size:13px; font-weight:600; background:#eef2fb; color:var(--accent); padding:2px 10px; border-radius:999px; vertical-align:middle }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px } .stats div { background:var(--bg); border-radius:8px; padding:10px }
+  .stats b { display:block; font-size:18px } .stats span { color:var(--muted); font-size:13px }
+  @media (max-width:560px){ .stats { grid-template-columns:repeat(2,1fr) } }
+  .answer { background:#eef2fb; border-radius:8px; padding:10px 12px }
+  .chart { width:100%; height:auto } .chart text { font-size:11px; fill:var(--muted) } .chart .grid { stroke:var(--line) } .chart .line { fill:none; stroke:var(--accent); stroke-width:2.5 } .chart .dot { fill:var(--accent) }
+  table { width:100%; border-collapse:collapse; margin-top:8px } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line) } th { color:var(--muted); font-weight:600; font-size:14px }
+  .muted { color:var(--muted); font-size:14px } .error { color:#b42318 } a { color:var(--accent) }
+  footer { color:var(--muted); font-size:13px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Edmonton property assessment explorer</h1>
+  <p class="sub">Look up any Edmonton property's assessment history, see how a neighbourhood's values have moved since 2012, and map them. Live data from the City of Edmonton's open data portal.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <form id="ask"><input id="q" placeholder="Ask a question or type an address" aria-label="Question or address"><button>Go</button></form>
+        <div class="chips">
+          <button data-q="How has Garneau changed since 2012?">How has Garneau changed since 2012?</button>
+          <button data-q="Top 10 most expensive neighbourhoods">Top 10 most expensive neighbourhoods</button>
+          <button data-q="Tell me about Downtown commercial">Downtown commercial</button>
+          <button data-q="10720 84 Avenue NW">10720 84 Avenue NW</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <select id="hood" aria-label="Neighbourhood"><option value="">Or pick a neighbourhood…</option></select>
+          <select id="klass" aria-label="Assessment class"><option value="RESIDENTIAL">Residential</option><option value="COMMERCIAL">Commercial</option><option value="OTHER RESIDENTIAL">Other residential</option></select>
+        </div>
+      </div>
+      <div class="card" id="result" hidden></div>
+    </div>
+    <div>
+      <div id="map"></div>
+      <div id="legend"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Contains information licensed under the Open Government Licence – City of Edmonton. Data: <a href="https://data.edmonton.ca/d/q7d6-ambg">Property Assessment Data (Current Calendar Year)</a> and <a href="https://data.edmonton.ca/d/qi6a-xuwt">Property Assessment Data (Historical)</a>. Assessments are the City's estimates for taxation, not market prices. Not affiliated with the City of Edmonton.</p>
+    <p>Built with Claude Code by Lukas Bateman. <a href="https://github.com/mrlukasbateman/edmonton-assessment-explorer">Source</a></p>
+  </footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
