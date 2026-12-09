@@ -59,7 +59,9 @@ export function propertyHistory(accountNumber) {
 }
 
 export function neighbourhoodList() {
-  return url(CURRENT, { $select: 'neighbourhood', $group: 'neighbourhood', $order: 'neighbourhood', $limit: 1000 });
+  // Skip names with only a handful of records (e.g. a leftover row under a
+  // neighbourhood's old name), so the dropdown only offers real neighbourhoods.
+  return url(CURRENT, { $select: 'neighbourhood', $group: 'neighbourhood', $having: 'count(*) >= 10', $order: 'neighbourhood', $limit: 1000 });
 }
 
 export function neighbourhoodSummary(name, klass = 'RESIDENTIAL') {
@@ -109,11 +111,12 @@ export function parseQuestion(q, neighbourhoods = []) {
     .slice().sort((a, b) => b.length - a.length)
     .find((h) => s.includes(h.toLowerCase()));
 
-  if (/\b(most|highest|priciest|expensive|top)\b/.test(s) && /neighbou?rhoods?/.test(s) && !hood) {
-    return { kind: 'top', klass, order: 'DESC', n };
-  }
+  // Check "cheapest" first: "top 5 cheapest" is a low-to-high ranking.
   if (/\b(least|lowest|cheapest|affordable)\b/.test(s) && /neighbou?rhoods?/.test(s) && !hood) {
     return { kind: 'top', klass, order: 'ASC', n };
+  }
+  if (/\b(most|highest|priciest|expensive|top)\b/.test(s) && /neighbou?rhoods?/.test(s) && !hood) {
+    return { kind: 'top', klass, order: 'DESC', n };
   }
   if (hood && /\b(change|changed|trend|since|over time|grow|grew|history|increase|decrease|drop)\b/.test(s)) {
     return { kind: 'trend', neighbourhood: hood, klass };

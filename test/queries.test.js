@@ -45,3 +45,8 @@ test('percent change uses first and last non-zero years', () => {
   const r = Q.percentChange([{ assessment_year: '2012', median_value: '0' }, { assessment_year: '2013', median_value: '100' }, { assessment_year: '2025', median_value: '150' }]);
   assert.deepEqual(r, { from: 2013, to: 2025, pct: 50 });
 });
+
+test('"top 5 cheapest" ranks low to high, not high to low', () => {
+  assert.deepEqual(Q.parseQuestion('Top 5 cheapest neighbourhoods'), { kind: 'top', klass: 'RESIDENTIAL', order: 'ASC', n: 5 });
+  assert.equal(Q.parseQuestion('top 10 most expensive neighbourhoods').order, 'DESC');
+});
