@@ -4,7 +4,7 @@ A small web app over the City of Edmonton's open property assessment data. Look 
 
 **Live:** https://mrlukasbateman.github.io/edmonton-assessment-explorer/
 
-> Built with Claude Code, directed by me. I picked the datasets, specified the views, checked every query against the live API, and reviewed the code.
+> Built by Claude Code at my direction.
 
 ## Why I built it
 
